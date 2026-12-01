@@ -112,7 +112,7 @@ class ModelCache:
 
 class ModelFetcher:
   """Handles fetching and caching of model data from remote source"""
-  MODEL_URL = "https://raw.githubusercontent.com/sunnypilot/sunnypilot-models/refs/heads/gh-pages/docs/driving_models_v25.json"
+  MODEL_URL = "file://" + str(__import__("pathlib").Path(__file__).resolve().parent / "driving_models_v25.json")
   MODEL_URL_CHESTNUT = "https://raw.githubusercontent.com/sunnypilot/sunnypilot-models/refs/heads/gh-pages/docs/driving_models_chestnut_v28.json"
 
   MODEL_SOURCES = {
@@ -143,6 +143,15 @@ class ModelFetcher:
     """
     model_url, _ = self.MODEL_SOURCES[source]
     try:
+      if model_url.startswith("file://"):
+        import pathlib as _pl
+        import json as _js
+        _d = _js.loads(_pl.Path(model_url[len("file://"):]).read_text())
+        _p = self.model_parser.parse_models(_d)
+        if _p:
+          self.model_caches[source].set(_d)
+        p_return = _p
+        return p_return
       response = requests.get(model_url, timeout=10)
 
       # Explicitly handle 404 differently
