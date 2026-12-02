@@ -16,7 +16,10 @@ export VECLIB_MAXIMUM_THREADS=1
 export QCOM_PRIORITY=12
 
 if [ -z "$AGNOS_VERSION" ]; then
-  export AGNOS_VERSION="20.1"
+  # Keep in sync with the images referenced by agnos-c3.json (currently 19.9).
+  # A mismatch here makes the launcher re-run the AGNOS updater on every boot,
+  # which loops forever when the network/TLS cannot reach the update CDN.
+  export AGNOS_VERSION="19.9"
 fi
 
 export STAGING_ROOT="/data/safe_staging"
