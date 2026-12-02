@@ -4,6 +4,25 @@ DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null && pwd )"
 
 source "$DIR/launch_env.sh"
 
+# NTP is unreachable on some networks (mobile hotspots) and AGNOS restores a stale
+# clock at boot. A wrong clock breaks TLS for the AGNOS updater, the model manifest
+# and git, so seed it from an HTTP Date header before anything else starts.
+function clock_sync {
+  local header timestamp
+  for _ in $(seq 1 60); do
+    header=$(curl -sSI --max-time 5 http://www.baidu.com 2>/dev/null | tr -d '\r' | sed -n 's/^[Dd]ate: //p' | head -1)
+    if [ -n "$header" ]; then
+      timestamp=$(date -u -d "$header" '+%Y-%m-%d %H:%M:%S' 2>/dev/null)
+      if [ -n "$timestamp" ] && sudo date -u -s "$timestamp" >/dev/null 2>&1; then
+        echo "clock synced to $timestamp (http date header)"
+        return 0
+      fi
+    fi
+    sleep 5
+  done
+}
+clock_sync &
+
 function agnos_init {
   # TODO: move this to agnos
   sudo rm -f /data/etc/NetworkManager/system-connections/*.nmmeta
