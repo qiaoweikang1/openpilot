@@ -2,6 +2,22 @@
 
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null && pwd )"
 
+# A C3XL carries an internal SPI Panda, but /data/hardware_profile is the only
+# authoritative signal for that. Without the file the launcher treats every
+# `comma tici` as a standard C3, pandad then waits for a USB Panda that does not
+# exist and the device reports "CAN Bus Disconnected" forever. Probe the hardware
+# once so a plain URL install comes up working.
+if [ ! -f /data/hardware_profile ] && [ -z "${SUNNYPILOT_HARDWARE_PROFILE:-}" ]; then
+  for _ in 1 2 3; do
+    if PYTHONPATH="$DIR:$DIR/msgq_repo" /usr/local/venv/bin/python -c "import sys; from panda import Panda; sys.exit(0 if Panda.spi_list() else 1)" 2>/dev/null; then
+      echo c3xl > /data/hardware_profile
+      echo "detected internal SPI Panda, wrote c3xl hardware profile"
+      break
+    fi
+    sleep 2
+  done
+fi
+
 source "$DIR/launch_env.sh"
 
 # NTP is unreachable on some networks (mobile hotspots) and AGNOS restores a stale
