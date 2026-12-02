@@ -329,6 +329,7 @@ msgstr ""
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Following Distance"
 msgstr "跟车距离"
+
 msgid "Forget"
 msgstr "忘记"
 
@@ -2045,3 +2046,190 @@ msgstr "{} 将在 chestnut 就绪后接管驾驶。"
 
 msgid "{} will drive. If it fails during a drive, {} takes over until the next drive."
 msgstr "{} 将接管驾驶。若行驶中失败，{} 会接替直到下次行车。"
+
+# --- settings UI: second pass (tr_noop titles and toggles) ---
+msgid "4-Finger Longitudinal Switch"
+msgstr "四指纵向切换"
+
+msgid "AP Hybrid Control (Experimental)"
+msgstr "AP 混合控制（实验性）"
+
+msgid "Accel Change Cost"
+msgstr "加速度变化代价"
+
+msgid "Any fast phone or laptop charger should be fine."
+msgstr "任何手机或笔记本快充都行。"
+
+msgid "BMS"
+msgstr "BMS"
+
+msgid "Comfort Brake"
+msgstr "舒适制动"
+
+msgid "Cooperative Steering (Beta)"
+msgstr "协同转向（Beta）"
+
+msgid "Cruise"
+msgstr "巡航"
+
+msgid "Curve → SP Longitudinal"
+msgstr "弯道 → SP 纵向控制"
+
+msgid "DISABLED"
+msgstr "已禁用"
+
+msgid "Danger Zone Cost"
+msgstr "危险区域代价"
+
+msgid "Disable the sunnypilot Longitudinal Control (alpha) toggle to allow Intelligent Cruise Button Management."
+msgstr "关闭 sunnypilot 纵向控制（Alpha）开关后才可使用智能巡航按键管理。"
+
+msgid "Disengage: ALC will disengage when the brake pedal is pressed."
+msgstr "解除：踩下刹车踏板时 ALC 退出。"
+
+msgid "Display"
+msgstr "显示"
+
+msgid "Do all of my segments get pulled in Firehose Mode?"
+msgstr "Firehose 模式会拉取我所有的行车片段吗？"
+
+msgid "Does it matter how or where I drive?"
+msgstr "在哪开、怎么开有影响吗？"
+
+msgid "Does it matter which software I run?"
+msgstr "用哪套软件有影响吗？"
+
+msgid "Dynamic AP Control (Experimental)"
+msgstr "动态 AP 控制（实验性）"
+
+msgid "Dynamic Auto Stock ACC"
+msgstr "动态自动原车 ACC"
+
+msgid "Enable custom Short & Long press increments for cruise speed increase/decrease."
+msgstr "允许自定义巡航加减速的短按/长按增量。"
+
+msgid "FAULT"
+msgstr "故障"
+
+msgid "Frequently Asked Questions"
+msgstr "常见问题"
+
+msgid "Intelligent Cruise Button Management is currently unavailable on this platform."
+msgstr "智能巡航按键管理在当前平台暂不可用。"
+
+msgid "Jerk Cost"
+msgstr "加加速度代价"
+
+msgid "Lead Danger Factor"
+msgstr "前车危险系数"
+
+msgid "MADS Screen Activation"
+msgstr "MADS 屏幕激活"
+
+msgid "Models"
+msgstr "模型"
+
+msgid "No, we selectively pull a subset of your segments."
+msgstr "不会，我们只会选择性地拉取你的一部分片段。"
+
+msgid "Nope, just drive as you normally would."
+msgstr "不会，按平常习惯驾驶即可。"
+
+msgid "OSM"
+msgstr "OSM"
+
+msgid "Obstacle Cost"
+msgstr "障碍物代价"
+
+msgid "Only the Tesla Experimental and TN-NoDEC longitudinal backends use this legacy model-control switch."
+msgstr "只有 Tesla 实验性和 TN-NoDEC 纵向后端会使用这个旧版模型控制开关。"
+
+msgid "Pause: ALC will pause when the brake pedal is pressed."
+msgstr "暂停：踩下刹车踏板时 ALC 暂停。"
+
+msgid "Please enable \"Always Offroad\" mode or turn off the vehicle to adjust these toggles."
+msgstr "请开启“始终离车”模式或关闭车辆后再调整这些开关。"
+
+msgid "REGIST..."
+msgstr "注册中…"
+
+msgid "Relaxed Jerk Factor"
+msgstr "舒缓加加速度系数"
+
+msgid "Remain Active: ALC will remain active when the brake pedal is pressed."
+msgstr "保持激活：踩下刹车踏板时 ALC 保持激活。"
+
+msgid "SUNNYLINK"
+msgstr "SUNNYLINK"
+
+msgid "Speed Threshold High"
+msgstr "速度阈值上限"
+
+msgid "Speed Threshold Low"
+msgstr "速度阈值下限"
+
+msgid "Steering"
+msgstr "转向"
+
+msgid "Stop Distance"
+msgstr "停车距离"
+
+msgid "T Follow Aggressive"
+msgstr "跟车时间 激进"
+
+msgid "T Follow Relaxed"
+msgstr "跟车时间 舒缓"
+
+msgid "T Follow Standard"
+msgstr "跟车时间 标准"
+
+msgid "TN Accel Personality"
+msgstr "TN 加速度性格"
+
+msgid "TN Accel Profile"
+msgstr "TN 加速度曲线"
+
+msgid "Tesla Radar Backend"
+msgstr "Tesla 雷达后端"
+
+msgid "This feature can only be used with sunnypilot longitudinal control enabled."
+msgstr "此功能需启用 sunnypilot 纵向控制才能使用。"
+
+msgid "This feature is not supported on this platform due to vehicle limitations."
+msgstr "受车辆限制，此功能在当前平台不受支持。"
+
+msgid "This feature requires sunnypilot longitudinal control to be available."
+msgstr "此功能需要 sunnypilot 纵向控制可用。"
+
+msgid "Traffic Light Control (Experimental)"
+msgstr "红绿灯控制（实验性）"
+
+msgid "Traffic Light Control Maximum Speed"
+msgstr "红绿灯控制最高速度"
+
+msgid "Traffic Light Stop Reference"
+msgstr "红绿灯停车基准"
+
+msgid "Turn Signal → SP Longitudinal"
+msgstr "转向灯 → SP 纵向控制"
+
+msgid "Visuals"
+msgstr "界面显示"
+
+msgid "What's a good USB-C adapter?"
+msgstr "什么 USB-C 适配器比较好？"
+
+msgid "When enabled, automatic software updates will be off.<br><b>This requires a reboot to take effect.</b>"
+msgstr "启用后将关闭自动软件更新。<br><b>此设置需重启后生效。</b>"
+
+msgid "Yes, only upstream openpilot (and particular forks) are able to be used for training."
+msgstr "只有上游 openpilot（及部分 fork）可用于训练。"
+
+msgid "sunnypilot Longitudinal Control is the default longitudinal control for this platform."
+msgstr "sunnypilot 纵向控制是此平台的默认纵向控制。"
+
+msgid "sunnypilot Longitudinal Control must be available and enabled for your vehicle to use this feature."
+msgstr "你的车辆需支持并启用 sunnypilot 纵向控制才能使用此功能。"
+
+msgid "sunnypilot will not take over control of gas and brakes. Factory Toyota longitudinal control will be used."
+msgstr "sunnypilot 不会接管油门和刹车，将使用丰田原厂纵向控制。"
