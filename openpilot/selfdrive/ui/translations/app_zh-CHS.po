@@ -139,7 +139,7 @@ msgstr "更改语言"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Changing this setting will restart sunnypilot if the car is powered on."
-msgstr ""
+msgstr "车辆通电时更改此设置会重启 sunnypilot。"
 
 #: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "Choose your sponsorship tier and confirm your support"
@@ -167,7 +167,7 @@ msgstr "拒绝"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "Decline, uninstall sunnypilot"
-msgstr ""
+msgstr "拒绝并卸载 sunnypilot"
 
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
 msgid "Developer"
@@ -263,7 +263,7 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Enable sunnypilot"
-msgstr ""
+msgstr "启用 sunnypilot"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Enable the sunnypilot longitudinal control (alpha) toggle to allow Experimental mode."
@@ -328,7 +328,7 @@ msgstr ""
 #: system/ui/widgets/network.py
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Following Distance"
-msgstr ""
+msgstr "跟车距离"
 msgid "Forget"
 msgstr "忘记"
 
@@ -364,7 +364,7 @@ msgstr "IP 地址"
 msgid "If sponsorship status was not updated, please contact a moderator on the community forum at https://community.sunnypilot.ai"
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Initial Max Speed"
-msgstr ""
+msgstr "初始最高速度"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "Install Update"
@@ -388,7 +388,7 @@ msgstr "LTE"
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "Lateral Maneuver Mode"
-msgstr ""
+msgstr "横向操控模式"
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "Longitudinal Maneuver Mode"
@@ -703,7 +703,7 @@ msgstr "等待开始"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "Welcome to sunnypilot"
-msgstr ""
+msgstr "欢迎使用 sunnypilot"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "When enabled, pressing the accelerator pedal will disengage sunnypilot."
@@ -723,11 +723,11 @@ msgstr "密码错误"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "You must accept the Terms of Service in order to use sunnypilot."
-msgstr ""
+msgstr "你必须接受服务条款才能使用 sunnypilot。"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "You must accept the Terms of Service to use sunnypilot. Read the latest terms at https://sunnypilot.ai/terms before continuing."
-msgstr ""
+msgstr "使用 sunnypilot 需接受服务条款。继续前请阅读最新条款：https://sunnypilot.ai/terms"
 
 #: openpilot/selfdrive/ui/onroad/driver_camera_dialog.py
 msgid "camera starting"
@@ -811,11 +811,11 @@ msgstr "右"
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "sunnypilot Longitudinal Control (Alpha)"
-msgstr ""
+msgstr "sunnypilot 纵向控制（Alpha）"
 
 #: openpilot/selfdrive/ui/onroad/alert_renderer.py
 msgid "sunnypilot Unavailable"
-msgstr ""
+msgstr "sunnypilot 不可用"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "sunnypilot longitudinal control may come in a future update."
@@ -883,3 +883,1165 @@ msgstr "✓ 已订阅"
 msgid "🔥 Firehose Mode 🔥"
 msgstr "🔥 Firehose 模式 🔥"
 
+
+# --- added translations (settings UI) ---
+msgid " (Default)"
+msgstr "（默认）"
+
+msgid "%"
+msgstr "%"
+
+msgid "(Only for highest tiers, and does NOT bring ANY benefit to you yet. We are just testing data volume.)"
+msgstr "（仅限最高等级，暂时对你没有任何实际好处，我们只是在测试数据量。）"
+
+msgid ", but we'll be here when you're ready to come back."
+msgstr "，但等你愿意回来时，我们依然在。"
+
+msgid "ACTIVE"
+msgstr "运行中"
+
+msgid "ALL TIME"
+msgstr "累计"
+
+msgid "Acceleration Boost"
+msgstr "加速增强"
+
+msgid "Actuator Delay:"
+msgstr "执行器延迟："
+
+msgid "Adjust Camera Offset"
+msgstr "调整摄像头偏移"
+
+msgid "Adjust Lane Turn Speed"
+msgstr "调整过弯速度"
+
+msgid "Adjust Software Delay"
+msgstr "调整软件延迟"
+
+msgid "Adjust how far before Tesla's reported traffic-control point the vehicle stops. Higher values stop earlier; lower values stop closer. Changes apply to the next traffic-light event without restarting."
+msgstr "调整车辆在 Tesla 报告的交通控制点之前多远停车。数值越大停得越早，越小停得越近。更改会在下一次红绿灯事件生效，无需重启。"
+
+msgid "Adjust the software delay when Live Learning Steer Delay is toggled off. The default software delay value is 0.2"
+msgstr "关闭 Live Learning 转向延迟后，调整软件延迟。默认软件延迟为 0.2"
+
+msgid "Adjust this MPC value for the selected planner. Changes are validated and applied gradually."
+msgstr "调整所选规划器的 MPC 值。更改会经过校验并逐步生效。"
+
+msgid "All"
+msgstr "全部"
+
+msgid "All states (~6.0 GB)"
+msgstr "全部状态（约 6.0 GB）"
+
+msgid "Allow a configured dynamic mode to select Tesla control above this speed."
+msgstr "允许已配置的动态模式在此速度以上选择 Tesla 控制。"
+
+msgid "Allows the driver to provide limited steering input while openpilot is engaged."
+msgstr "允许驾驶员在 openpilot 启用时提供有限的转向输入。"
+
+msgid "Always On"
+msgstr "始终开启"
+
+msgid "Are you sure you want to backup your current sunnypilot settings?"
+msgstr "确定要备份当前的 sunnypilot 设置吗？"
+
+msgid "Are you sure you want to enter Always Offroad mode?"
+msgstr "确定要进入“始终离车”模式吗？"
+
+msgid "Are you sure you want to exit Always Offroad mode?"
+msgstr "确定要退出“始终离车”模式吗？"
+
+msgid "Are you sure you want to reset all sunnypilot settings to default? Once the settings are reset, there is no going back."
+msgstr "确定要把所有 sunnypilot 设置恢复默认吗？一旦重置将无法撤销。"
+
+msgid "Are you sure you want to restore the last backed up sunnypilot settings?"
+msgstr "确定要恢复上一次备份的 sunnypilot 设置吗？"
+
+msgid "Assist"
+msgstr "辅助"
+
+msgid "Assist: Adjusts the vehicle's cruise speed based on the current road's speed limit when operating the +/- buttons."
+msgstr "辅助：操作 +/- 按钮时，根据当前道路限速调整巡航速度。"
+
+msgid "Auto (Dark)"
+msgstr "自动（深色）"
+
+msgid "Auto (Default)"
+msgstr "自动（默认）"
+
+msgid "Auto Lane Change by Blinker"
+msgstr "打转向灯自动变道"
+
+msgid "Auto Lane Change: Delay with Blind Spot"
+msgstr "自动变道：盲区延迟"
+
+msgid "Backup Failed"
+msgstr "备份失败"
+
+msgid "Backup Settings"
+msgstr "备份设置"
+
+msgid "Become a sponsor of sunnypilot to get early access to sunnylink features when they become available."
+msgstr "成为 sunnypilot 赞助者，即可在 sunnylink 功能开放时抢先体验。"
+
+msgid "Big Model"
+msgstr "大模型"
+
+msgid "Big model unavailable until the next drive."
+msgstr "大模型要到下次行车才可用。"
+
+msgid "Big model unavailable, {} is driving until the next drive."
+msgstr "大模型不可用，本次行车由 {} 驱动，直到下次行车。"
+
+msgid "Blendful (Alpha)"
+msgstr "Blendful（Alpha）"
+
+msgid "Block Lane Change: Road Edge Detection"
+msgstr "变道拦截：道路边缘检测"
+
+msgid "Blocks the lane change if the model sees a road edge on your signaled side."
+msgstr "当模型检测到打灯一侧有道路边缘时阻止变道。"
+
+msgid "Bottom"
+msgstr "底部"
+
+msgid "CLEAR"
+msgstr "清除"
+
+msgid "CLEARING..."
+msgstr "正在清除…"
+
+msgid "Cancel Download"
+msgstr "取消下载"
+
+msgid "Cancel Verification"
+msgstr "取消校验"
+
+msgid "Car First"
+msgstr "车辆优先"
+
+msgid "Car First: Use Speed Limit data from Car if available, else use from OpenStreetMaps"
+msgstr "车辆优先：优先使用车辆提供的限速数据，否则使用 OpenStreetMaps"
+
+msgid "Car Only"
+msgstr "仅车辆"
+
+msgid "Car Only: Use Speed Limit data only from Car"
+msgstr "仅车辆：只使用车辆提供的限速数据"
+
+msgid "Choose Eco, Normal, or Sport acceleration limits for TN-NoDEC."
+msgstr "为 TN-NoDEC 选择经济、标准或运动的加速度限制。"
+
+msgid "Choose how Automatic Lane Centering (ALC) behaves after the brake pedal is manually pressed in sunnypilot."
+msgstr "选择在 sunnypilot 中手动踩下刹车后，车道居中（ALC）的行为。"
+
+msgid "Clear Cache"
+msgstr "清除缓存"
+
+msgid "Clear Model Cache"
+msgstr "清除模型缓存"
+
+msgid "Click the Sponsor button for more details"
+msgstr "点击 Sponsor 按钮了解更多"
+
+msgid "Colors represent vehicle fingerprint status:"
+msgstr "颜色代表车辆指纹状态："
+
+msgid "Combined"
+msgstr "综合"
+
+msgid "Combined: Use combined Speed Limit data from Car & OpenStreetMaps"
+msgstr "综合：同时使用车辆与 OpenStreetMaps 的限速数据"
+
+msgid "Configure longitudinal handoff, Dynamic Auto Stock ACC, and AP Hybrid control."
+msgstr "配置纵向控制交接、动态原车 ACC 与 AP 混合控制。"
+
+msgid "Confirm"
+msgstr "确认"
+
+msgid "Controls state of the device after boot/sleep."
+msgstr "设备开机/唤醒后的状态。"
+
+msgid "Country"
+msgstr "国家/地区"
+
+msgid "CrazyMax"
+msgstr "CrazyMax"
+
+msgid "Custom"
+msgstr "自定义"
+
+msgid "Custom ACC Speed Increments"
+msgstr "自定义 ACC 速度增量"
+
+msgid "Custom Longitudinal Tuning"
+msgstr "自定义纵向调校"
+
+msgid "Customize"
+msgstr "自定义"
+
+msgid "Customize Lane Change"
+msgstr "自定义变道"
+
+msgid "Customize MADS"
+msgstr "自定义 MADS"
+
+msgid "Customize Source"
+msgstr "自定义来源"
+
+msgid "Customize Torque Params"
+msgstr "自定义扭矩参数"
+
+msgid "DELETE"
+msgstr "删除"
+
+msgid "Database Update"
+msgstr "数据库更新"
+
+msgid "Default"
+msgstr "默认"
+
+msgid "Default preserves official values. CrazyMax is the retained fixed preset. Custom values are saved separately for each planner."
+msgstr "默认保留官方数值。CrazyMax 是保留的固定预设。自定义数值按规划器分别保存。"
+
+msgid "Default: Device will boot/wake-up normally & will be ready to engage."
+msgstr "默认：设备正常开机/唤醒，并可随时启用。"
+
+msgid "Delay before lateral control resumes after the turn signal ends."
+msgstr "转向灯结束后，横向控制恢复前的延迟。"
+
+msgid "Developer UI"
+msgstr "开发者界面"
+
+msgid "Device must be registered with the comma.ai backend to pair."
+msgstr "设备需在 comma.ai 后端注册才能配对。"
+
+msgid "Device will automatically shutdown after set time once the engine is turned off.\n(30h is the default)"
+msgstr "发动机熄火后，设备将在设定时间后自动关机。\n（默认 30 小时）"
+
+msgid "Disable"
+msgstr "禁用"
+
+msgid "Disable Updates"
+msgstr "禁用更新"
+
+msgid "Disengage"
+msgstr "解除"
+
+msgid "Disengage to Enter Always Offroad Mode"
+msgstr "解除控制以进入“始终离车”模式"
+
+msgid "Display Metrics Below Chevron"
+msgstr "在箭头下方显示指标"
+
+msgid "Display Road Name"
+msgstr "显示道路名称"
+
+msgid "Display Turn Signals"
+msgstr "显示转向信号"
+
+msgid "Display real-time parameters and metrics from various sources."
+msgstr "显示来自各数据源的实时参数与指标。"
+
+msgid "Display steering arc on the driving screen when lateral control is enabled."
+msgstr "横向控制启用时，在行车界面显示转向弧线。"
+
+msgid "Distance"
+msgstr "距离"
+
+msgid "Do not establish a new traffic-light control event above this speed. Existing braking is never cancelled abruptly, and changes apply without restarting."
+msgstr "在此速度以上不再新建红绿灯控制事件。已有的制动不会被突然取消，更改无需重启即可生效。"
+
+msgid "Downloaded Maps"
+msgstr "已下载地图"
+
+msgid "Downloading Map"
+msgstr "正在下载地图"
+
+msgid "Downloading Maps..."
+msgstr "正在下载地图…"
+
+msgid "Driver Camera Preview"
+msgstr "驾驶员摄像头预览"
+
+msgid "Drives"
+msgstr "行车次数"
+
+msgid "Dynamic"
+msgstr "动态"
+
+msgid "Enable \"Always Offroad\" in Device panel, or turn vehicle off to change."
+msgstr "若要在设备面板中开启“始终离车”，或关闭车辆后再更改。"
+
+msgid "Enable \"Always Offroad\" in Device panel, or turn vehicle off to toggle."
+msgstr "若要在设备面板中开启“始终离车”，或关闭车辆后再切换。"
+
+msgid "Enable Always Offroad"
+msgstr "启用“始终离车”"
+
+msgid "Enable Custom Tuning"
+msgstr "启用自定义调校"
+
+msgid "Enable Standstill Timer"
+msgstr "启用静止计时"
+
+msgid "Enable TN's acceleration profile controller."
+msgstr "启用 TN 的加速度曲线控制器。"
+
+msgid "Enable Tesla Rainbow Mode"
+msgstr "启用 Tesla 彩虹模式"
+
+msgid "Enable sunnylink"
+msgstr "启用 sunnylink"
+
+msgid "Enable sunnylink uploader (infrastructure test)"
+msgstr "启用 sunnylink 上传器（基础设施测试）"
+
+msgid "Enable sunnylink uploader to allow sunnypilot to upload your driving data to sunnypilot servers. "
+msgstr "启用 sunnylink 上传器，允许 sunnypilot 将行车数据上传至 sunnypilot 服务器。"
+
+msgid "Enable this to enforce sunnypilot to steer with Torque lateral control."
+msgstr "开启后将强制 sunnypilot 使用扭矩横向控制转向。"
+
+msgid "Enables or disables the GitHub runner service."
+msgstr "启用或禁用 GitHub Runner 服务。"
+
+msgid "Enforce Factory Longitudinal Control"
+msgstr "强制原厂纵向控制"
+
+msgid "Enforce Torque Lateral Control"
+msgstr "强制扭矩横向控制"
+
+msgid "Engage lateral and longitudinal control with cruise control engagement."
+msgstr "随巡航控制启用同时接入横向与纵向控制。"
+
+msgid "Ensure you're connected to the internet and try again."
+msgstr "请确认已联网后重试。"
+
+msgid "Enter model year (e.g., 2021) and model (Toyota Corolla):"
+msgstr "输入年份（例如 2021）与车型（Toyota Corolla）："
+
+msgid "Error Log"
+msgstr "错误日志"
+
+msgid "Error: Invalid download. Retry."
+msgstr "错误：下载无效，请重试。"
+
+msgid "Exit Always Offroad"
+msgstr "退出“始终离车”"
+
+msgid "Experimental feature to enable auto-resume during stop-and-go for certain supported Subaru platforms."
+msgstr "实验性功能：为部分受支持的 Subaru 平台在走走停停时自动恢复。"
+
+msgid "Experimental: Dynamic Experimental Control"
+msgstr "实验性：动态实验控制"
+
+msgid "FETCHING..."
+msgstr "正在获取…"
+
+msgid "Failed to get available branches. Ensure you're connected to the internet and try again."
+msgstr "获取可用分支失败。请确认已联网后重试。"
+
+msgid "Fingerprinted automatically"
+msgstr "自动指纹识别"
+
+msgid "Fixed"
+msgstr "固定"
+
+msgid "Fixed: Adds a fixed offset [Speed Limit + Offset]"
+msgstr "固定：附加固定偏移 [限速 + 偏移]"
+
+msgid "For applicable vehicles, always display the true vehicle current speed from wheel speed sensors."
+msgstr "对适用车型，始终显示来自轮速传感器的真实车速。"
+
+msgid "For secure backup, restore, and remote configuration"
+msgstr "用于安全备份、恢复与远程配置"
+
+msgid "Friction"
+msgstr "摩擦"
+
+msgid "Getting the big model ready."
+msgstr "正在准备大模型。"
+
+msgid "GitHub Runner Service"
+msgstr "GitHub Runner 服务"
+
+msgid "Green Traffic Light Alert (Beta)"
+msgstr "绿灯提醒（Beta）"
+
+msgid "Hours"
+msgstr "小时"
+
+msgid "How long the screen saver runs before the screen turns off."
+msgstr "屏幕保护在息屏前的运行时长。"
+
+msgid "INACTIVE: connect to an unmetered network"
+msgstr "未启用：请连接非计费网络"
+
+msgid "Info"
+msgstr "信息"
+
+msgid "Information: Displays the current road's speed limit."
+msgstr "信息：显示当前道路限速。"
+
+msgid "Intelligent Cruise Button Management (ICBM) (Alpha)"
+msgstr "智能巡航按键管理（ICBM）（Alpha）"
+
+msgid "Interactivity Timeout"
+msgstr "交互超时"
+
+msgid "KM"
+msgstr "公里"
+
+msgid "KPH"
+msgstr "km/h"
+
+msgid "Keep a Tesla AP session available while sunnypilot arbitrates lateral and longitudinal control."
+msgstr "在 sunnypilot 协调横向与纵向控制时，保持 Tesla AP 会话可用。"
+
+msgid "Last checked {}"
+msgstr "上次检查 {}"
+
+msgid "Lateral Acceleration Factor"
+msgstr "横向加速度系数"
+
+msgid "Lateral Jerk Torque Controller"
+msgstr "横向加加速度扭矩控制器"
+
+msgid "Lead Departure Alert (Beta)"
+msgstr "前车起步提醒（Beta）"
+
+msgid "Less Restrict Settings for Self-Tune (Beta)"
+msgstr "自调校放宽限制（Beta）"
+
+msgid "Live Learning Steer Delay"
+msgstr "实时学习转向延迟"
+
+msgid "Live Steer Delay:"
+msgstr "实时转向延迟："
+
+msgid "Long Press Increment"
+msgstr "长按增量"
+
+msgid "Longitudinal Planner"
+msgstr "纵向规划器"
+
+msgid "MPC Tuning Profile"
+msgstr "MPC 调校方案"
+
+msgid "MPH"
+msgstr "mph"
+
+msgid "Manual Real-Time Tuning"
+msgstr "手动实时调校"
+
+msgid "Manually selected fingerprint"
+msgstr "手动选择的指纹"
+
+msgid "Map First"
+msgstr "地图优先"
+
+msgid "Map First: Use Speed Limit data from OpenStreetMaps if available, else use from Car"
+msgstr "地图优先：优先使用 OpenStreetMaps 的限速数据，否则使用车辆数据"
+
+msgid "Map Only"
+msgstr "仅地图"
+
+msgid "Map Only: Use Speed Limit data only from OpenStreetMaps"
+msgstr "仅地图：只使用 OpenStreetMaps 的限速数据"
+
+msgid "Mapd Version"
+msgstr "Mapd 版本"
+
+msgid "Max Time Offroad"
+msgstr "最长离车时间"
+
+msgid "Miles"
+msgstr "英里"
+
+msgid "Minimum Speed to Pause Lateral Control"
+msgstr "暂停横向控制的最低速度"
+
+msgid "Model Status"
+msgstr "模型状态"
+
+msgid "Modular Assistive Driving System (MADS)"
+msgstr "模块化辅助驾驶系统（MADS）"
+
+msgid "Near"
+msgstr "近"
+
+msgid "Neural Network Lateral Control (NNLC)"
+msgstr "神经网络横向控制（NNLC）"
+
+msgid "No"
+msgstr "否"
+
+msgid "No models are available for this hardware yet. Connect to the internet and refresh the model list."
+msgstr "此硬件暂无可用模型。请联网后刷新模型列表。"
+
+msgid "No models available"
+msgstr "没有可用模型"
+
+msgid "No vehicle selected"
+msgstr "未选择车辆"
+
+msgid "None"
+msgstr "无"
+
+msgid "None: No Offset"
+msgstr "无：不加偏移"
+
+msgid "Not Paired"
+msgstr "未配对"
+
+msgid "Not Sponsor"
+msgstr "非赞助者"
+
+msgid "Not fingerprinted or manually selected"
+msgstr "未识别指纹，也未手动选择"
+
+msgid "Not going to lie, it's sad to see you disabled sunnylink"
+msgstr "说实话，看到你关闭 sunnylink 有点难过"
+
+msgid "Note: For vehicles without LFA/LKAS button, disabling this will prevent lateral control engagement."
+msgstr "注意：对于没有 LFA/LKAS 按键的车型，禁用此项将无法启用横向控制。"
+
+msgid "Note: Once lateral control is engaged via UEM, it will remain engaged until it is manually disabled via the MADS button or car shut off."
+msgstr "注意：通过 UEM 启用横向控制后，会一直保持启用，直到通过 MADS 按钮手动禁用或车辆熄火。"
+
+msgid "Note: Setting this to Off will reset your MADS settings to default."
+msgstr "注意：将此项设为关闭会把 MADS 设置恢复默认。"
+
+msgid "Nudge"
+msgstr "轻推"
+
+msgid "Nudgeless"
+msgstr "无轻推"
+
+msgid "Off"
+msgstr "关闭"
+
+msgid "Off: Disables the Speed Limit functions."
+msgstr "关闭：禁用限速相关功能。"
+
+msgid "Official remains the upstream default. Planner changes take effect next onroad session; tuning changes ramp in while driving."
+msgstr "Official 保持上游默认。规划器更改在下次行车生效，调校更改会在行驶中逐步生效。"
+
+msgid "Offline Only"
+msgstr "仅离线"
+
+msgid "Offroad"
+msgstr "离车"
+
+msgid "Offroad: Device will be in Always Offroad mode after boot/wake-up."
+msgstr "离车：设备开机/唤醒后进入“始终离车”模式。"
+
+msgid "Only available when vehicle is off, or always offroad mode is on"
+msgstr "仅在车辆熄火或“始终离车”模式开启时可用"
+
+msgid "Only the Experimental longitudinal backend uses this setting to select ACC or End to End Longitudinal."
+msgstr "只有“实验性”纵向后端会使用此设置来选择 ACC 或端到端纵向控制。"
+
+msgid "Onroad Brightness"
+msgstr "行车亮度"
+
+msgid "Onroad Brightness Delay"
+msgstr "行车亮度延迟"
+
+msgid "Onroad Uploads"
+msgstr "行车数据上传"
+
+msgid "PAST WEEK"
+msgstr "最近一周"
+
+msgid "Pair GitHub Account"
+msgstr "绑定 GitHub 账号"
+
+msgid "Pair your GitHub account to grant your device sponsor benefits, including API access on sunnylink."
+msgstr "绑定 GitHub 账号即可获得赞助者权益，包括 sunnylink 的 API 访问。"
+
+msgid "Paired"
+msgstr "已配对"
+
+msgid "Pause"
+msgstr "暂停"
+
+msgid "Pause Lateral Control with Blinker"
+msgstr "打转向灯时暂停横向控制"
+
+msgid "Pause lateral control with blinker when traveling below the desired speed selected."
+msgstr "低于所选目标速度行驶时，打转向灯暂停横向控制。"
+
+msgid "Percent: Adds a percent offset [Speed Limit + (Offset % Speed Limit)]"
+msgstr "百分比：附加比例偏移 [限速 + (偏移 % × 限速)]"
+
+msgid "Please connect to Wi-Fi to complete initial pairing."
+msgstr "请连接 Wi-Fi 以完成初始配对。"
+
+msgid "Please connect to Wi-Fi to update."
+msgstr "请连接 Wi-Fi 以进行更新。"
+
+msgid "Please reboot and try again."
+msgstr "请重启后再试。"
+
+msgid "Post-Blinker Delay"
+msgstr "转向灯后延迟"
+
+msgid "Predictive"
+msgstr "预测式"
+
+msgid "Quickboot Mode"
+msgstr "快速启动模式"
+
+msgid "Quickboot mode requires updates to be disabled.<br>Enable 'Disable Updates' in the Software panel first."
+msgstr "快速启动模式要求禁用更新。<br>请先在“软件”面板中开启“禁用更新”。"
+
+msgid "Quiet Mode"
+msgstr "静音模式"
+
+msgid "REFRESH"
+msgstr "刷新"
+
+msgid "Real-Time & Offline"
+msgstr "实时与离线"
+
+msgid "Real-time Acceleration Bar"
+msgstr "实时加速度条"
+
+msgid "Refresh Model List"
+msgstr "刷新模型列表"
+
+msgid "Remain Active"
+msgstr "保持激活"
+
+msgid "Reset Settings"
+msgstr "重置设置"
+
+msgid "Restore Failed"
+msgstr "恢复失败"
+
+msgid "Restore Settings"
+msgstr "恢复设置"
+
+msgid "Return Dynamic Auto Stock ACC to sunnypilot after a confirmed turn signal."
+msgstr "转向灯确认后，将动态原车 ACC 交还给 sunnypilot。"
+
+msgid "Return Dynamic Auto Stock ACC to sunnypilot when vision or map curve control becomes active."
+msgstr "当视觉或地图弯道控制生效时，将动态原车 ACC 交还给 sunnypilot。"
+
+msgid "Return a configured dynamic mode to sunnypilot below this speed."
+msgstr "低于此速度时，把已配置的动态模式交还给 sunnypilot。"
+
+msgid "Right"
+msgstr "右"
+
+msgid "Right & Bottom"
+msgstr "右下"
+
+msgid "SPONSOR"
+msgstr "赞助"
+
+msgid "Scan"
+msgstr "扫描"
+
+msgid "Scanning..."
+msgstr "正在扫描…"
+
+msgid "Screen Off"
+msgstr "息屏"
+
+msgid "Screen Saver"
+msgstr "屏幕保护"
+
+msgid "Screen Saver Duration"
+msgstr "屏幕保护时长"
+
+msgid "Search your vehicle"
+msgstr "搜索你的车型"
+
+msgid "Select Tesla ACC above the high-speed threshold when the stock longitudinal handoff is ready."
+msgstr "当原车纵向控制准备好交接时，在高速阈值以上选择 Tesla ACC。"
+
+msgid "Select Tesla radar, an external Continental ARS408, or disable radar input. Restart after changing."
+msgstr "选择 Tesla 雷达、外接 Continental ARS408，或禁用雷达输入。更改后需重启。"
+
+msgid "Select Torque Control Tune Version"
+msgstr "选择扭矩控制调校版本"
+
+msgid "Select a Model"
+msgstr "选择模型"
+
+msgid "Select a non-Default model to use Blendful."
+msgstr "选择非默认模型才能使用 Blendful。"
+
+msgid "Select a vehicle"
+msgstr "选择车辆"
+
+msgid "Select and independently tune Official, Experimental, or TN-NoDEC."
+msgstr "选择并分别调校 Official、Experimental 或 TN-NoDEC。"
+
+msgid "Select vehicle to force fingerprint manually."
+msgstr "手动选择车辆以强制指定指纹。"
+
+msgid "Selecting a higher finger count may reduce accidental activations."
+msgstr "选择更高的手指数可减少误触发。"
+
+msgid "Self-Tune"
+msgstr "自调校"
+
+msgid "Set the maximum speed for lane turn desires. Default is 19 mph."
+msgstr "设置过弯意图的最高速度，默认为 19 mph。"
+
+msgid "Settings backup completed."
+msgstr "设置备份完成。"
+
+msgid "Settings restored. Confirm to restart the interface."
+msgstr "设置已恢复。确认以重启界面。"
+
+msgid "Short Press Increment"
+msgstr "短按增量"
+
+msgid "Show Advanced Controls"
+msgstr "显示高级控制"
+
+msgid "Show Blind Spot Warnings"
+msgstr "显示盲区警告"
+
+msgid "Show a screen saver when the device is offroad and idle, instead of turning the screen off."
+msgstr "设备离车且空闲时显示屏幕保护而不是息屏。"
+
+msgid "Show a timer on the HUD when the car is at a standstill."
+msgstr "车辆静止时在 HUD 上显示计时器。"
+
+msgid "Small Model"
+msgstr "小模型"
+
+msgid "Smart Cruise Control - Map"
+msgstr "智能巡航控制 - 地图"
+
+msgid "Smart Cruise Control - Vision"
+msgstr "智能巡航控制 - 视觉"
+
+msgid "Software Delay:"
+msgstr "软件延迟："
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Speed Limit"
+msgstr "限速"
+
+msgid "Speed Limit Offset"
+msgstr "限速偏移"
+
+msgid "Speed Limit Source"
+msgstr "限速来源"
+
+msgid "Speedometer: Always Display True Speed"
+msgstr "车速表：始终显示真实车速"
+
+msgid "Speedometer: Hide from Onroad Screen"
+msgstr "车速表：在行车界面隐藏"
+
+msgid "Sponsor Status"
+msgstr "赞助状态"
+
+msgid "Sponsorship isn't required for basic backup/restore"
+msgstr "基础备份/恢复无需赞助"
+
+msgid "Start Download"
+msgstr "开始下载"
+
+msgid "Start the vehicle to check vehicle compatibility."
+msgstr "启动车辆以检查车辆兼容性。"
+
+msgid "State"
+msgstr "州/省"
+
+msgid "Steering Arc"
+msgstr "转向弧线"
+
+msgid "Steering Mode on Brake Pedal"
+msgstr "刹车踏板转向模式"
+
+msgid "Stop and Go (Beta)"
+msgstr "走走停停（Beta）"
+
+msgid "Stop and Go Hack (Alpha)"
+msgstr "走走停停 Hack（Alpha）"
+
+msgid "Stop and Go for Manual Parking Brake (Beta)"
+msgstr "手动驻车制动走走停停（Beta）"
+
+msgid "System reboot required for changes to take effect. Reboot now?"
+msgstr "更改需要重启系统才能生效。现在重启？"
+
+msgid "THANKS ♥"
+msgstr "感谢 ♥"
+
+msgid "TSS2 Smooth Longitudinal (Alpha)"
+msgstr "TSS2 平滑纵向控制（Alpha）"
+
+msgid "Tesla Control Profile"
+msgstr "Tesla 控制方案"
+
+msgid "The reset cannot be undone. You have been warned."
+msgstr "重置后无法撤销。已提醒过你。"
+
+msgid "This allows the use of full MADS functionality when enabled."
+msgstr "启用后可使用完整的 MADS 功能。"
+
+msgid "This feature defaults to OFF, and does not allow selection due to vehicle limitations."
+msgstr "受车辆限制，此功能默认关闭且不可选择。"
+
+msgid "This feature defaults to ON, and does not allow selection due to vehicle limitations."
+msgstr "受车辆限制，此功能默认开启且不可选择。"
+
+msgid "This feature is currently not available on this platform."
+msgstr "此功能在当前平台不可用。"
+
+msgid "This feature is unavailable because sunnypilot Longitudinal Control (Alpha) is not enabled."
+msgstr "此功能不可用，因为未启用 sunnypilot 纵向控制（Alpha）。"
+
+msgid "This feature is unavailable while the car is onroad."
+msgstr "车辆行驶中无法使用此功能。"
+
+msgid "This is the master switch, it will allow you to cutoff any sunnylink requests should you want to do that."
+msgstr "这是总开关，可用于随时切断所有 sunnylink 请求。"
+
+msgid "This may be due to weak internet connection or sunnylink registration issue. "
+msgstr "这可能是网络较弱或 sunnylink 注册异常导致的。"
+
+msgid "This platform only supports Disengage mode due to vehicle limitations."
+msgstr "受车辆限制，此平台仅支持“解除”模式。"
+
+msgid "This platform supports all MADS settings."
+msgstr "此平台支持全部 MADS 设置。"
+
+msgid "This platform supports limited MADS settings."
+msgstr "此平台仅支持部分 MADS 设置。"
+
+msgid "This setting will take effect immediately."
+msgstr "此设置立即生效。"
+
+msgid "This setting will take effect once the device enters offroad state."
+msgstr "此设置在设备进入离车状态后生效。"
+
+msgid "This will delete ALL downloaded maps\n\nAre you sure you want to delete all maps?"
+msgstr "这将删除所有已下载地图\n\n确定要删除全部地图吗？"
+
+msgid "This will delete ALL downloaded models from the cache except the currently active model. Are you sure?"
+msgstr "这将从缓存中删除所有已下载模型（当前使用的模型除外）。确定吗？"
+
+msgid "This will start the download process and it might take a while to complete."
+msgstr "这将开始下载流程，可能需要较长时间才能完成。"
+
+msgid "Time"
+msgstr "时间"
+
+msgid "Toggle with Main Cruise"
+msgstr "用主巡航键切换"
+
+msgid "Torque Control Tune Version"
+msgstr "扭矩控制调校版本"
+
+msgid "Total Delay:"
+msgstr "总延迟："
+
+msgid "Training Guide"
+msgstr "训练指南"
+
+msgid "Unable to restore the settings, try again later."
+msgstr "无法恢复设置，请稍后再试。"
+
+msgid "Unified Engagement Mode (UEM)"
+msgstr "统一启用模式（UEM）"
+
+msgid "Unrecognized Vehicle"
+msgstr "未识别的车辆"
+
+msgid "Use Lane Turn Desires"
+msgstr "使用过弯意图"
+
+msgid "Use a 4-finger infotainment press to switch longitudinal control between sunnypilot and Tesla ACC."
+msgstr "在车机屏幕上四指按压，可在 sunnypilot 与 Tesla ACC 之间切换纵向控制。"
+
+msgid "Use a multi-finger press on the infotainment screen to toggle MADS."
+msgstr "在车机屏幕上多指按压可切换 MADS。"
+
+msgid "Use map data to estimate the appropriate speed to drive through turns ahead."
+msgstr "使用地图数据预估前方弯道的合适车速。"
+
+msgid "Use speed hysteresis to select both Tesla AP control axes or sunnypilot control axes."
+msgstr "使用速度滞回在 Tesla AP 控制轴与 sunnypilot 控制轴之间选择。"
+
+msgid "Use vision path predictions to estimate the appropriate speed to drive through turns ahead."
+msgstr "使用视觉路径预测预估前方弯道的合适车速。"
+
+msgid "Vehicle"
+msgstr "车辆"
+
+msgid "View the error log for sunnypilot crashes."
+msgstr "查看 sunnypilot 崩溃的错误日志。"
+
+msgid "Virtually shift camera's perspective to move model's center to Left(+ values) or Right (- values)"
+msgstr "虚拟平移摄像头视角，把模型中心移向左侧（正值）或右侧（负值）"
+
+msgid "Wake Up Behavior"
+msgstr "唤醒行为"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Warning: Provides a warning when exceeding the current road's speed limit."
+msgstr "警告：超过当前道路限速时提醒。"
+
+msgid "Welcome back!! We're excited to see you've enabled sunnylink again!"
+msgstr "欢迎回来！！很高兴看到你又启用了 sunnylink！"
+
+msgid "When enabled, the speedometer on the onroad screen is not displayed."
+msgstr "启用后，行车界面不显示车速表。"
+
+msgid "When enabled, visual turn indicators are drawn on the HUD."
+msgstr "启用后，在 HUD 上绘制转向指示。"
+
+msgid "When off, Traffic control is fully disabled; raw Tesla traffic-light data remains available for diagnostics. When on, confirmed red lights can stop the vehicle and confirmed green lights can start it when the path is clear."
+msgstr "关闭时，红绿灯控制完全禁用，原始 Tesla 红绿灯数据仍可用于诊断。开启时，确认红灯可停车，确认绿灯且路径通畅时可起步。"
+
+msgid "Would you like to delete this log?"
+msgstr "要删除这条日志吗？"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "Yes, delete all maps"
+msgstr "是，删除全部地图"
+
+msgid "Your vehicle will use the Default longitudinal tuning."
+msgstr "你的车辆将使用 Default 纵向调校。"
+
+msgid "Your vehicle will use the Dynamic longitudinal tuning."
+msgstr "你的车辆将使用 Dynamic 纵向调校。"
+
+msgid "Your vehicle will use the Predictive longitudinal tuning."
+msgstr "你的车辆将使用 Predictive 纵向调校。"
+
+msgid "active"
+msgstr "已激活"
+
+msgid "active model"
+msgstr "当前模型"
+
+msgid "backing up"
+msgstr "正在备份"
+
+msgid "backup"
+msgstr "备份"
+
+msgid "backup settings"
+msgstr "备份设置"
+
+msgid "become a sunnypilot sponsor"
+msgstr "成为 sunnypilot 赞助者"
+
+msgid "big"
+msgstr "大"
+
+msgid "big model"
+msgstr "大模型"
+
+msgid "big models"
+msgstr "大模型"
+
+msgid "blendful (alpha)"
+msgstr "blendful（alpha）"
+
+msgid "cancel download"
+msgstr "取消下载"
+
+msgid "cancel verification"
+msgstr "取消校验"
+
+msgid "canceling..."
+msgstr "正在取消…"
+
+msgid "clear cache"
+msgstr "清除缓存"
+
+msgid "clearing..."
+msgstr "正在清除…"
+
+msgid "custom model only"
+msgstr "仅自定义模型"
+
+msgid "device id"
+msgstr "设备 ID"
+
+msgid "disengage to enable always offroad"
+msgstr "解除控制以启用“始终离车”"
+
+msgid "download failed"
+msgstr "下载失败"
+
+msgid "downloaded"
+msgstr "已下载"
+
+msgid "downloading"
+msgstr "正在下载"
+
+msgid "enable sunnylink"
+msgstr "启用 sunnylink"
+
+msgid "error"
+msgstr "错误"
+
+msgid "failed"
+msgstr "失败"
+
+msgid "fetching..."
+msgstr "正在获取…"
+
+msgid "getting ready"
+msgstr "正在准备"
+
+msgid "h"
+msgstr "小时"
+
+msgid "kph"
+msgstr "km/h"
+
+msgid "m"
+msgstr "米"
+
+msgid "models"
+msgstr "模型"
+
+msgid "no alerts"
+msgstr "无警报"
+
+msgid "no internet"
+msgstr "无网络"
+
+msgid "pair"
+msgstr "配对"
+
+msgid "pair with sunnylink"
+msgstr "与 sunnylink 配对"
+
+msgid "paired"
+msgstr "已配对"
+
+msgid "please connect to WiFi & try again"
+msgstr "请连接 Wi-Fi 后重试"
+
+msgid "please reboot & try again"
+msgstr "请重启后重试"
+
+msgid "progress"
+msgstr "进度"
+
+msgid "queued"
+msgstr "已排队"
+
+msgid "refresh models"
+msgstr "刷新模型"
+
+msgid "restore"
+msgstr "恢复"
+
+msgid "restore settings"
+msgstr "恢复设置"
+
+msgid "restoring"
+msgstr "正在恢复"
+
+msgid "resuming..."
+msgstr "正在恢复…"
+
+msgid "s"
+msgstr "秒"
+
+msgid "select model"
+msgstr "选择模型"
+
+msgid "settings backed up"
+msgstr "设置已备份"
+
+msgid "slide to"
+msgstr "滑动以"
+
+msgid "slide to backup"
+msgstr "滑动以备份"
+
+msgid "slide to exit always offroad"
+msgstr "滑动以退出“始终离车”"
+
+msgid "slide to force offroad"
+msgstr "滑动以强制离车"
+
+msgid "slide to restore"
+msgstr "滑动以恢复"
+
+msgid "small"
+msgstr "小"
+
+msgid "small model"
+msgstr "小模型"
+
+msgid "small models"
+msgstr "小模型"
+
+msgid "sponsor"
+msgstr "赞助"
+
+msgid "sponsor tier"
+msgstr "赞助等级"
+
+msgid "sunnylink"
+msgstr "sunnylink"
+
+msgid "sunnylink Dongle ID not found. "
+msgstr "未找到 sunnylink Dongle ID。"
+
+msgid "sunnylink dongle id not found"
+msgstr "未找到 sunnylink dongle id"
+
+msgid "sunnylink uploader"
+msgstr "sunnylink 上传器"
+
+msgid "thanks"
+msgstr "感谢"
+
+msgid "unable to restore"
+msgstr "无法恢复"
+
+msgid "unavailable"
+msgstr "不可用"
+
+msgid "verifying"
+msgstr "正在校验"
+
+msgid "{} ALERTS"
+msgstr "{} 条警报"
+
+msgid "{} days ago"
+msgstr "{} 天前"
+
+msgid "{} drives until the big model is ready."
+msgstr "还需 {} 次行车，大模型才会就绪。"
+
+msgid "{} hours ago"
+msgstr "{} 小时前"
+
+msgid "{} minutes ago"
+msgstr "{} 分钟前"
+
+msgid "{} segments of your driving is in the training dataset so far."
+msgstr "目前已有 {} 段行车数据进入训练集。"
+
+msgid "{} will drive when the chestnut is ready."
+msgstr "{} 将在 chestnut 就绪后接管驾驶。"
+
+msgid "{} will drive. If it fails during a drive, {} takes over until the next drive."
+msgstr "{} 将接管驾驶。若行驶中失败，{} 会接替直到下次行车。"
