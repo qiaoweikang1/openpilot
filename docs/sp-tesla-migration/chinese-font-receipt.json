@@ -1,0 +1,8 @@
+{
+  "source_sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+  "fonttools": "4.63.0",
+  "requested_codepoints": 768,
+  "verified_codepoints": 742,
+  "glyph_set_sha256": "9fd99edd1058991fe9688e0c70b3e7fcc86f385b546750e37850ab783aa82078",
+  "output_sha256": "d48b939bf5d86bf48068eb119c1460560d03674e1a922b913184fa469dbf69e8"
+}
