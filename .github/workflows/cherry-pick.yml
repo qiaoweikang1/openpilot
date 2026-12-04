@@ -1,0 +1,45 @@
+name: cherry-pick-upstream
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: 'commit sha to cherry-pick'
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  GIT_LFS_SKIP_SMUDGE: 1
+  GIT_LFS_SKIP_PUSH: 1
+
+jobs:
+  cp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev-sp
+          fetch-depth: 1
+          lfs: false
+
+      - name: Cherry-pick
+        run: |
+          set -e
+          git config user.name dsh-bot
+          git config user.email dsh-bot@users.noreply.github.com
+          git remote add up https://github.com/sunnypilot/sunnypilot.git
+          git fetch up ${{ inputs.sha }}
+          echo "=== 尝试 cherry-pick ==="
+          if git cherry-pick ${{ inputs.sha }}; then
+            echo "✅ 干净应用"
+          else
+            echo "⚠️ 有冲突，冲突文件："
+            git diff --name-only --diff-filter=U || true
+            exit 1
+          fi
+          git log -1 --format='%h %s'
+          git push origin dev-sp
+          echo "✅ 已推送"
