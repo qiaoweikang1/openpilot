@@ -88,7 +88,7 @@ class NeuralNetworkLateralControl(LatControlTorqueJerkAware):
                                              FRICTION_THRESHOLD, self.torque_params)
 
   def update_neural_network_feedforward(self, CS, params, calibrated_pose) -> None:
-    if not self._nnlc_enabled or self.model is None or self.model_v2 is None:
+    if not self._nnlc_enabled:
       return
 
     self.update_feedforward_torque_space(CS)
