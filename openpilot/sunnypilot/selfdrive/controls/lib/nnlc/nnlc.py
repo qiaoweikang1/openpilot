@@ -67,7 +67,7 @@ class NeuralNetworkLateralControl(LatControlTorqueJerkAware):
 
   def update_limits(self):
     super().update_limits()
-    if not self._nnlc_enabled:
+    if not self._nnlc_enabled or self.model is None or self.model_v2 is None:
       return
 
     self._pid.set_limits(self.lac_torque.steer_max, -self.lac_torque.steer_max)
