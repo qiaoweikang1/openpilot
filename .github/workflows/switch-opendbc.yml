@@ -1,0 +1,40 @@
+name: switch-opendbc
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GIT_LFS_SKIP_SMUDGE: 1
+  GIT_LFS_SKIP_PUSH: 1
+
+jobs:
+  sw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev-sp
+          fetch-depth: 1
+          submodules: false
+          lfs: false
+
+      - name: Point opendbc at slgame-tesla
+        run: |
+          set -e
+          git config user.name dsh-bot
+          git config user.email dsh-bot@users.noreply.github.com
+          echo "=== 改动前 ==="
+          cat .gitmodules | head -8
+          git config -f .gitmodules submodule.opendbc.url https://github.com/a19917773333-stack/opendbc.git
+          git update-index --cacheinfo 160000,60da7f3e28488b95e2ef53ef72ac47adfc939267,opendbc_repo
+          git add .gitmodules
+          echo "=== 改动后 ==="
+          cat .gitmodules | head -8
+          git ls-tree HEAD opendbc_repo
+          git commit -m "Point opendbc at a19917773333-stack slgame-tesla (60da7f3e) for Tesla coop-steering fusion"
+          git push origin dev-sp
+          echo "✅ pushed"
