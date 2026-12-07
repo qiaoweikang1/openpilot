@@ -8,6 +8,7 @@ adding Tesla branches throughout generic card.
 import time
 from typing import Any
 
+from openpilot.common.swaglog import cloudlog
 from openpilot.sunnypilot.selfdrive.car.tesla.ambient_lighting import AmbientLightingController
 from openpilot.sunnypilot.selfdrive.car.tesla.control_profile import snapshot_as_dict
 from openpilot.sunnypilot.selfdrive.controls.lib.speed_limit.common import Mode
@@ -68,7 +69,13 @@ class TeslaCardAdapter:
     self.enabled = brand == "tesla"
     self.car_interface = car_interface
     self.sm = submaster
-    self.traffic_control_observer = TeslaTrafficControlObserver() if self.enabled else None
+    self.traffic_control_observer = None
+    if self.enabled:
+      try:
+        self.traffic_control_observer = TeslaTrafficControlObserver()
+      except FileNotFoundError as e:
+        # DBC ships only with some opendbc revisions; traffic light control is optional.
+        cloudlog.warning(f"Tesla traffic control observer disabled: {e}")
     self.lighting_parser = self._create_lighting_parser() if self.enabled else None
     self.speed_limit_assist_configured: bool | None = None
     self.ambient = AmbientLightingController() if self.enabled else None

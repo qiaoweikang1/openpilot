@@ -1,0 +1,165 @@
+diff --git a/opendbc/sunnypilot/car/tesla/coop_steering.py b/opendbc/sunnypilot/car/tesla/coop_steering.py
+index 203cf7a6..c24aa2c1 100644
+--- a/opendbc/sunnypilot/car/tesla/coop_steering.py
++++ b/opendbc/sunnypilot/car/tesla/coop_steering.py
+@@ -5,6 +5,8 @@ This file is part of sunnypilot and is licensed under the MIT License.
+ See the LICENSE.md file in the root directory for more details.
+ """
+ import math
++import os
++import time
+ import numpy as np
+ from collections import namedtuple
+ from dataclasses import replace
+@@ -18,6 +20,10 @@ from opendbc.sunnypilot.car.tesla.values import TeslaFlagsSP
+ 
+ DT_LAT_CTRL = DT_CTRL * CarControllerParams.STEER_STEP
+ 
++# debug capture: create /data/coop_debug to enable, remove it to stop
++COOP_DEBUG_SENTINEL = "/data/coop_debug"
++COOP_DEBUG_CSV = "/data/coop_debug.csv"
++
+ # limit steering acceleration when engaging
+ STEER_RESUME_RATE_LIMIT_RAMP_RATE = 300 # deg/s^2
+ 
+@@ -25,18 +31,28 @@ class CoopSteeringCarControllerParams(CarControllerParams):
+   ANGLE_LIMITS = replace(CarControllerParams.ANGLE_LIMITS, MAX_ANGLE_RATE=5)
+ 
+ # angle override # todo implement steering torque inertia compensation to increase gains
+-STEER_OVERRIDE_MIN_TORQUE = 0.5 # Nm - based on typical steering bias + noise - used for the deadzone
++STEER_OVERRIDE_MIN_TORQUE = 0.8 # Nm - raised from 0.5: light contact should not steer
+ STEER_OVERRIDE_MAX_TORQUE = 2.5 # Nm - typical torque before EPS disengages due to hands_on_level=3
+ STEER_OVERRIDE_TORQUE_RANGE = STEER_OVERRIDE_MAX_TORQUE - STEER_OVERRIDE_MIN_TORQUE
+ 
+ STEER_OVERRIDE_STANDSTILL_VEGO = 0.1 # m/s - below this speed holding-torque estimate collapses (angle/torque_to_angle blows up)
+-STEER_OVERRIDE_MAX_LAT_ACCEL = 2.0 # m/s^2 - determines angle rate - speed dependent - similar to Tesla comfort steering mode
++STEER_OVERRIDE_MAX_LAT_ACCEL = 1.0 # m/s^2 - lowered from 2.0: gentler assist curve
+ STEER_OVERRIDE_TARGET_ANGLE_MAX = CarControllerParams.ANGLE_LIMITS.STEER_ANGLE_MAX  # deg
+ 
+ # override angle ramp control
+ STEER_OVERRIDE_DELTA_GAIN_LIMIT = 125 # deg/s/Nm
+ STEER_OVERRIDE_DELTA_GAIN_LIMIT_CENTERING = CoopSteeringCarControllerParams.ANGLE_LIMITS.MAX_ANGLE_RATE / DT_LAT_CTRL / STEER_OVERRIDE_TORQUE_RANGE
+ 
++# driver-intent guards (added: engage kick and brake-grab amplification)
++STEER_ENGAGE_MAX_RATE = 60 # deg/s - cap on commanded angle ramp right after engaging
++STEER_OVERRIDE_MAX_ANGLE = 3 # deg - cap on the driver-override contribution
++STEER_TORQUE_SPIKE_NM = 0.6 # Nm - a jump this large inside the window is a grab, not intent
++STEER_TORQUE_SPIKE_WINDOW = 0.1 # s
++STEER_DEVIATION_DEADZONE = 1.5 # deg - wheel must deviate this far from the commanded angle
++STEER_DEVIATION_GAIN = 0.6 # fraction of the excess deviation turned into override
++STEER_OVERRIDE_MAX_SLEW_RATE = 60 # deg/s - cap on how fast the override may grow
++STEER_OVERRIDE_DECAY_RATE = 10 # deg/s - decay while the driver is braking or yielding
++
+ CoopSteeringDataSP = namedtuple("CoopSteeringDataSP",
+                                 ["steeringAngleDeg", "lat_active"])
+ 
+@@ -104,6 +120,12 @@ class CoopSteeringCarController:
+     self.angle_override = 0
+     self.resume_rate_limiter_delta = SteerRateLimiter()
+     self.resume_rate_limiter = SteerRateLimiter()
++    self._dbg_f = None
++    self._dbg_frames = 0
++    self._was_active = False
++    self._engage_ts = 0.0
++    self._torque_prev = 0.0
++    self._torque_ts = 0.0
+ 
+   def reset_override_state(self, apply_angle: float) -> None:
+     self.apply_angle_last = apply_angle
+@@ -121,8 +143,9 @@ class CoopSteeringCarController:
+     """Per-frame slew toward driver torque target; slew rate scales with excess torque (asymmetric away vs centering)."""
+     target_error = angle_override_target - self.angle_override
+ 
+-    slew_rate_away = calc_override_angle_delta_limit(abs(override_torque), STEER_OVERRIDE_DELTA_GAIN_LIMIT)
+-    slew_rate_center = calc_override_angle_delta_limit(abs(override_torque), STEER_OVERRIDE_DELTA_GAIN_LIMIT_CENTERING)
++    slew_cap = STEER_OVERRIDE_MAX_SLEW_RATE * DT_LAT_CTRL
++    slew_rate_away = min(calc_override_angle_delta_limit(abs(override_torque), STEER_OVERRIDE_DELTA_GAIN_LIMIT), slew_cap)
++    slew_rate_center = min(calc_override_angle_delta_limit(abs(override_torque), STEER_OVERRIDE_DELTA_GAIN_LIMIT_CENTERING), slew_cap)
+ 
+     down_step = slew_rate_center if self.angle_override > 0 else slew_rate_away
+     up_step = slew_rate_center if self.angle_override < 0 else slew_rate_away
+@@ -160,26 +183,55 @@ class CoopSteeringCarController:
+ 
+     angle_rate_delta_lim = self.resume_rate_limiter_delta.update(CarControllerParams.ANGLE_LIMITS.MAX_ANGLE_RATE,
+                                                          STEER_RESUME_RATE_LIMIT_RAMP_RATE * DT_LAT_CTRL**2)
++    angle_rate_delta_lim = min(angle_rate_delta_lim, STEER_ENGAGE_MAX_RATE * DT_LAT_CTRL)
+     apply_angle_lim = self.resume_rate_limiter.update(apply_angle, angle_rate_delta_lim)
+     return apply_angle_lim
+ 
+   def update(self, apply_angle, lat_active, CP_SP: structs.CarParamsSP, CS: structs.CarState, VM: VehicleModel) -> CoopSteeringDataSP:
+     angle_coop_enabled = CP_SP.flags & TeslaFlagsSP.COOP_STEERING.value
++    now = time.monotonic()
++
++    # engage soft start: begin from the current wheel angle instead of jumping to the planner target
++    if lat_active and not self._was_active:
++      self.reset_override_state(CS.out.steeringAngleDeg)
++      self.resume_rate_limiter.reset(CS.out.steeringAngleDeg)
++      self.resume_rate_limiter_delta.reset(0.0)
++      self._engage_ts = now
++    self._was_active = lat_active
+ 
+     # avoid sudden rotation on engagement
+     apply_angle = self.resume_steer_desired_rate_limit(lat_active, apply_angle)
++    apply_angle_in = apply_angle
+ 
+     if not lat_active or not angle_coop_enabled:
+       self.reset_override_state(apply_angle)
++      self._log_debug(CS, apply_angle_in, apply_angle, lat_active)
+       return CoopSteeringDataSP(apply_angle, lat_active)
+ 
+     apply_angle_step = apply_angle - self.apply_angle_last
+     self.apply_angle_last = apply_angle
+ 
+-    angle_override_target, override_torque = self.compute_override_targets(CS.out.vEgo, CS.out.steeringTorque, VM)
+-    slew_step = self.override_slew_step(angle_override_target, override_torque)
+-    slew_step = self.adjust_slew_for_planner(slew_step, apply_angle_step, override_torque)
+-    self.angle_override += slew_step
++    # braking or the wheel being fought away means we back off instead of helping
++    driver_yield = bool(CS.out.brakePressed) or bool(CS.out.steeringDisengage)
++    if driver_yield:
++      decay = STEER_OVERRIDE_DECAY_RATE * DT_LAT_CTRL
++      if abs(self.angle_override) <= decay:
++        self.angle_override = 0.0
++      else:
++        self.angle_override -= math.copysign(decay, self.angle_override)
++    else:
++      # deviation-based intent: only the wheel being pushed away from the command counts.
++      # torque is deliberately ignored - on this platform it also reads EPS self-steer torque,
++      # which used to feed back into the command and oscillate.
++      deviation = CS.out.steeringAngleDeg - apply_angle_in
++      excess = math.copysign(max(0.0, abs(deviation) - STEER_DEVIATION_DEADZONE), deviation)
++      angle_override_target = float(np.clip(excess * STEER_DEVIATION_GAIN,
++                                            -STEER_OVERRIDE_MAX_ANGLE, STEER_OVERRIDE_MAX_ANGLE))
++      override_effort = float(np.clip(excess, -STEER_OVERRIDE_TORQUE_RANGE, STEER_OVERRIDE_TORQUE_RANGE))
++      slew_step = self.override_slew_step(angle_override_target, override_effort)
++      slew_step = self.adjust_slew_for_planner(slew_step, apply_angle_step, override_effort)
++      self.angle_override += slew_step
++      self.angle_override = float(np.clip(self.angle_override, -STEER_OVERRIDE_MAX_ANGLE, STEER_OVERRIDE_MAX_ANGLE))
+ 
+     apply_angle += self.angle_override
+ 
+@@ -189,4 +241,24 @@ class CoopSteeringCarController:
+     sat_error = apply_angle - self.coop_apply_angle_sat_last
+     self.angle_override = self.unwind_on_saturation(self.angle_override, sat_error)
+ 
++    self._log_debug(CS, apply_angle_in, self.coop_apply_angle_sat_last, lat_active)
+     return CoopSteeringDataSP(self.coop_apply_angle_sat_last, lat_active)
++
++  def _log_debug(self, CS: structs.CarState, apply_in: float, apply_out: float, lat_active: bool) -> None:
++    """CSV capture for torque-bias analysis; enabled by the /data/coop_debug sentinel file."""
++    self._dbg_frames += 1
++    if self._dbg_frames % 50 == 0:
++      if os.path.exists(COOP_DEBUG_SENTINEL):
++        if self._dbg_f is None:
++          new_file = not os.path.exists(COOP_DEBUG_CSV) or os.path.getsize(COOP_DEBUG_CSV) == 0
++          self._dbg_f = open(COOP_DEBUG_CSV, "a", buffering=1)
++          if new_file:
++            self._dbg_f.write("t,vEgo,steerAngle,steerTorque,angle_override,apply_in,apply_out,lat_active,dev\n")
++      elif self._dbg_f is not None:
++        self._dbg_f.close()
++        self._dbg_f = None
++    if self._dbg_f is None:
++      return
++    self._dbg_f.write(f"{time.monotonic():.3f},{CS.out.vEgo:.3f},{CS.out.steeringAngleDeg:.3f},"
++                      f"{CS.out.steeringTorque:.3f},{self.angle_override:.3f},"
++                      f"{apply_in:.3f},{apply_out:.3f},{int(lat_active)},{CS.out.steeringAngleDeg - apply_in:.3f}\n")

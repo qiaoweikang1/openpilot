@@ -178,6 +178,17 @@ inline static std::unordered_map<std::string, ParamKeyAttributes> keys = {
     {"TeslaTouchLongitudinalSwitch", {PERSISTENT | BACKUP, BOOL, "0"}},
     {"TeslaApHybrid", {PERSISTENT | BACKUP, BOOL, "0"}},
     {"TeslaDynamicApLongitudinal", {PERSISTENT | BACKUP, BOOL, "0"}},
+    // FSD bridge / long chill, required by opendbc slgame-tesla (60da7f3e).
+    {"TeslaFsdBridgeLat", {PERSISTENT | BACKUP, BOOL, "0"}},
+    {"TeslaFsdLongChill", {PERSISTENT | BACKUP, BOOL, "0"}},
+    {"TeslaFsdLongChillAccelMaxStart", {PERSISTENT | BACKUP, FLOAT, "1.68"}},
+    {"TeslaFsdLongChillAccelMaxEnd", {PERSISTENT | BACKUP, FLOAT, "0.68"}},
+    {"TeslaFsdLongChillSpeedStart", {PERSISTENT | BACKUP, INT, "0"}},
+    {"TeslaFsdLongChillSpeedEnd", {PERSISTENT | BACKUP, INT, "45"}},
+    {"TeslaFsdJerkLimit", {PERSISTENT | BACKUP, BOOL, "0"}},
+    {"TeslaFsdJerkMin", {PERSISTENT | BACKUP, FLOAT, "-3.0"}},
+    {"TeslaFsdJerkMax", {PERSISTENT | BACKUP, FLOAT, "3.0"}},
+    {"TeslaServiceModeRequest", {CLEAR_ON_MANAGER_START | CLEAR_ON_ONROAD_TRANSITION, BOOL, "0"}},
     // Active Tesla control configuration.
     {"DynamicAutoStock", {PERSISTENT | BACKUP, BOOL, "0"}},
     {"DynamicAutoStockBlinkerToSP", {PERSISTENT | BACKUP, BOOL, "0"}},

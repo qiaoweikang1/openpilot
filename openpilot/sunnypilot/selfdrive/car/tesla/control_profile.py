@@ -29,6 +29,13 @@ INITIALIZATION_KEYS = (
   "TeslaApHybrid",
   "TeslaDynamicApLongitudinal",
   "TeslaTouchLongitudinalSwitch",
+  # consumed by opendbc _initialize_coop_steering (slgame-tesla)
+  "TeslaFsdBridgeLat",
+  "TeslaFsdLongChill",
+  "TeslaFsdLongChillAccelMaxStart",
+  "TeslaFsdLongChillAccelMaxEnd",
+  "TeslaFsdLongChillSpeedStart",
+  "TeslaFsdLongChillSpeedEnd",
 )
 
 
