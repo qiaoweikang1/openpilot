@@ -99,7 +99,7 @@ class SelfdriveD(CruiseHelper):
 
     # TODO: de-couple selfdrived with card/conflate on carState without introducing controls mismatches
     self.car_state_sock = messaging.sub_sock('carState', timeout=20)
-    self.tesla_control = TeslaControlRuntime(self.CP.brand == 'tesla')
+    self.tesla_control = TeslaControlRuntime(self.CP.brand == 'tesla', int(self.CP_SP.flags))
     self.car_state_sp_sock = messaging.sub_sock('carStateSP', conflate=True) if self.tesla_control.enabled else None
     self.car_state_sp_flags = 0
     self.car_state_sp_mono_time = 0

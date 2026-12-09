@@ -50,8 +50,11 @@ def state_is_fresh(car_state_mono_time: int, car_state_sp_mono_time: int) -> boo
 class TeslaControlRuntime:
   """Fail-closed view of current and previous Tesla control ownership."""
 
-  def __init__(self, enabled: bool):
+  def __init__(self, enabled: bool, config_flags: int = 0):
     self.enabled = enabled
+    # AP hybrid is configured: a Tesla-side ACC cancel must not drop sunnypilot,
+    # otherwise an unexpected AP fault takes the whole session down.
+    self.hybrid_configured = bool(config_flags & TeslaFlagsSP.AP_HYBRID)
     self.current = TeslaControlState()
     self.previous = TeslaControlState()
 
@@ -63,8 +66,10 @@ class TeslaControlRuntime:
   @property
   def split_control_transition(self) -> bool:
     return (self.enabled and
-            (self.current.stock_longitudinal or self.previous.stock_longitudinal or
-             self.current.ap_hybrid or self.previous.ap_hybrid or self.current.exit_recovery))
+            (self.hybrid_configured or
+             self.current.stock_longitudinal or self.previous.stock_longitudinal or
+             self.current.ap_hybrid or self.previous.ap_hybrid or
+             self.current.exit_recovery))
 
   def filter_transition_events(self, events: EventCollection) -> None:
     if not self.split_control_transition:
