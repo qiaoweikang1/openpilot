@@ -291,6 +291,9 @@ class SelfdriveD(CruiseHelper):
       car_events = self.car_events.update(CS, self.CS_prev, self.sm['carControl']).to_msg()
       self.events.add_from_msg(car_events)
       self.tesla_control.filter_transition_events(self.events)
+      # Tesla-like brake behaviour: pressing the brake ends the session, as stock AP does
+      if self.CP.brand == 'tesla' and CS.brakePressed and self.enabled:
+        self.events.add(EventName.buttonCancel)
 
       car_events_sp = self.car_events_sp.update(CS, self.events).to_msg()
       self.events_sp.add_from_msg(car_events_sp)
@@ -591,8 +594,27 @@ class SelfdriveD(CruiseHelper):
     if self.enabled and any(not ps.controlsAllowed for ps in self.sm['pandaStates']
            if ps.safetyModel not in IGNORED_SAFETY_MODES):
       self.mismatch_counter += 1
+      self._log_mismatch(CS)
 
     return CS
+
+
+  def _log_mismatch(self, CS) -> None:
+    """CSV capture while panda refuses controls; enabled by the /data/mismatch_debug sentinel."""
+    if self.mismatch_counter % 5 != 0 or not os.path.exists("/data/mismatch_debug"):
+      return
+    path = "/data/mismatch_debug.csv"
+    new_file = not os.path.exists(path) or os.path.getsize(path) == 0
+    cc = self.sm["carControl"]
+    ps = self.sm["pandaStates"][0]
+    with open(path, "a") as f:
+      if new_file:
+        f.write("t,vEgo,steerAngle,steerTorque,latActive,longActive,controlsAllowed,"
+                "latAllowed,longAllowed,safetyModel,safetyParam,rxInvalid\n")
+      f.write(f"{time.monotonic():.3f},{CS.vEgo:.2f},{CS.steeringAngleDeg:.2f},{CS.steeringTorque:.2f},"
+              f"{int(cc.latActive)},{int(cc.longActive)},{int(ps.controlsAllowed)},"
+              f"{int(getattr(ps, 'controlsAllowedLateral', False))},{int(getattr(ps, 'controlsAllowedLongitudinal', False))},"
+              f"{str(ps.safetyModel)},{ps.safetyParam},{int(ps.safetyRxChecksInvalid)}\n")
 
   def update_alerts(self, CS):
     clear_event_types = set()
